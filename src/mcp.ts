@@ -35,7 +35,7 @@ server.registerTool(
     "xactum_verify_price",
   {
         description:
-                "Before paying for or committing to an LLM model/price: check whether a quoted or paid per-token price is competitive against an independent reference. Costs 0.03 USDC (x402, Base); inconclusive answers are free. XACTUM verifies, never routes, and takes no referral fees.",
+                "LLM inference price check (USD per million tokens, not crypto/token spot prices). Before paying for or committing to an LLM model/price: check whether a quoted or paid per-token price is competitive against an independent reference. Costs 0.03 USDC (x402, Base); inconclusive answers are free. XACTUM verifies, never routes, and takes no referral fees.",
         inputSchema: {
                 modelId: z.string().describe("Model id, e.g. anthropic/claude-sonnet-5.5"),
                 inputPerMTok: z.number().optional().describe("Quoted USD per million input tokens"),
