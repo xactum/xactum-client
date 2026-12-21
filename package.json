@@ -1,7 +1,8 @@
 {
     "name": "@xactum/client",
-    "version": "0.1.0",
-    "description": "Open-source client and MCP server for XACTUM: neutral, pay-per-query verification of LLM prices and served models (x402, USDC on Base). Verifies, never routes.",
+    "version": "0.1.1",
+    "mcpName": "com.xactum/oracle",
+    "description": "LLM inference price check for AI agents: open-source client and MCP server for XACTUM, neutral pay-per-query verification of LLM prices and served models (x402, USDC on Base). Verifies, never routes.",
     "license": "MIT",
     "author": "XACTUM",
     "type": "module",
@@ -14,7 +15,8 @@
           "check": "tsc -p . --noEmit"
     },
     "keywords": ["x402", "mcp", "llm", "verification", "price-check", "agents", "oracle"],
-    "repository": { "type": "git", "url": "https://github.com/xactum/xactum-client" },
+    "repository": { "type": "git", "url": "git+https://github.com/xactum/xactum-client.git" },
+    "publishConfig": { "access": "public", "provenance": true },
     "engines": { "node": ">=20" },
     "dependencies": {
           "@modelcontextprotocol/sdk": "^1.32.2",
