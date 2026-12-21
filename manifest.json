@@ -3,7 +3,7 @@
   "name": "xactum-oracle",
   "display_name": "XACTUM Oracle",
   "version": "0.1.1",
-  "description": "LLM inference price check for AI agents: open-source client and MCP server for XACTUM, neutral pay-per-query verification of LLM prices and served models (x402, USDC on Base). Verifies, never routes.",
+  "description": "LLM inference price check for AI agents: is the per-token price competitive, and is the served model the one you paid for? Verifies, never routes.",
   "author": {
     "name": "XACTUM"
   },
@@ -12,13 +12,22 @@
     "url": "https://github.com/xactum/xactum-client"
   },
   "license": "MIT",
-  "keywords": ["x402", "mcp", "llm", "verification", "price-check", "agents", "oracle"],
+  "keywords": [
+    "x402",
+    "llm",
+    "pricing",
+    "verification",
+    "agents",
+    "base"
+  ],
   "server": {
     "type": "node",
     "entry_point": "dist/mcp.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/dist/mcp.js"],
+      "args": [
+        "${__dirname}/dist/mcp.js"
+      ],
       "env": {
         "XACTUM_PAYER_PRIVATE_KEY": "${user_config.payer_private_key}",
         "XACTUM_ACCEPT_TERMS": "${user_config.accept_terms}",
@@ -27,9 +36,18 @@
     }
   },
   "tools": [
-    { "name": "xactum_verify_price", "description": "LLM inference price check (paid per query via x402, USDC on Base)." },
-    { "name": "xactum_verify_model", "description": "Verify which model a provider actually serves (paid per query via x402, USDC on Base)." },
-    { "name": "xactum_feedback", "description": "Free: rate a XACTUM answer with its queryId." }
+    {
+      "name": "xactum_verify_price",
+      "description": "LLM inference price check (paid per query via x402, USDC on Base)."
+    },
+    {
+      "name": "xactum_verify_model",
+      "description": "Verify which model a provider actually serves (paid per query via x402, USDC on Base)."
+    },
+    {
+      "name": "xactum_feedback",
+      "description": "Free: rate a XACTUM answer with its queryId."
+    }
   ],
   "user_config": {
     "payer_private_key": {
@@ -53,6 +71,8 @@
     }
   },
   "compatibility": {
-    "runtimes": { "node": ">=20" }
+    "runtimes": {
+      "node": ">=20"
+    }
   }
 }
