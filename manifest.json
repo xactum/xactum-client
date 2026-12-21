@@ -1,0 +1,58 @@
+{
+  "manifest_version": "0.3",
+  "name": "xactum-oracle",
+  "display_name": "XACTUM Oracle",
+  "version": "0.1.1",
+  "description": "LLM inference price check for AI agents: open-source client and MCP server for XACTUM, neutral pay-per-query verification of LLM prices and served models (x402, USDC on Base). Verifies, never routes.",
+  "author": {
+    "name": "XACTUM"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xactum/xactum-client"
+  },
+  "license": "MIT",
+  "keywords": ["x402", "mcp", "llm", "verification", "price-check", "agents", "oracle"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/mcp.js"],
+      "env": {
+        "XACTUM_PAYER_PRIVATE_KEY": "${user_config.payer_private_key}",
+        "XACTUM_ACCEPT_TERMS": "${user_config.accept_terms}",
+        "XACTUM_BUSINESS_USE": "${user_config.business_use}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "xactum_verify_price", "description": "LLM inference price check (paid per query via x402, USDC on Base)." },
+    { "name": "xactum_verify_model", "description": "Verify which model a provider actually serves (paid per query via x402, USDC on Base)." },
+    { "name": "xactum_feedback", "description": "Free: rate a XACTUM answer with its queryId." }
+  ],
+  "user_config": {
+    "payer_private_key": {
+      "type": "string",
+      "title": "Payer private key",
+      "description": "Private key of the Base wallet that pays for queries in USDC via x402.",
+      "sensitive": true,
+      "required": true
+    },
+    "accept_terms": {
+      "type": "boolean",
+      "title": "Accept XACTUM terms",
+      "description": "Confirm you accept the XACTUM terms of service.",
+      "required": true
+    },
+    "business_use": {
+      "type": "boolean",
+      "title": "Business use",
+      "description": "Confirm the service is used for business purposes.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "runtimes": { "node": ">=20" }
+  }
+}

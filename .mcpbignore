@@ -1,0 +1,9 @@
+src/
+examples/
+.github/
+tsconfig.json
+server.json
+glama.json
+package-lock.json
+*.mcpb
+.env
