@@ -28,7 +28,7 @@ const client = new XactumClient({
     baseUrl: process.env.XACTUM_BASE_URL,
 });
 
-const server = new McpServer({ name: "xactum", version: "0.1.0" });
+const server = new McpServer({ name: "xactum", version: "0.1.1" });
 const asText = (v: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(v, null, 2) }] });
 
 server.registerTool(

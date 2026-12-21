@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.xactum/oracle",
+  "title": "XACTUM Oracle",
+  "description": "LLM inference price check for AI agents: verifies LLM prices and served models. Never routes.",
+  "repository": {
+    "url": "https://github.com/xactum/xactum-client",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@xactum/client",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XACTUM_PAYER_PRIVATE_KEY",
+          "description": "Private key (0x + 64 hex) of the wallet that pays 0.03 USDC on Base per paid answer",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "XACTUM_ACCEPT_TERMS",
+          "description": "Set to true after reading the terms at https://api.xactum.com/terms",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "XACTUM_BUSINESS_USE",
+          "description": "Set to true: the service is for business use only",
+          "isRequired": true,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
